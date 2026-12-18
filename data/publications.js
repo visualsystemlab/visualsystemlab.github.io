@@ -46,11 +46,11 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/AR_contrast.pdf"
+        "url": "pdf/AR_contrast.pdf"
       },
       {
         "label": "Supp",
-        "url": "https://dongyeon93.github.io/assets/pdf/AR_contrast_supp.pdf"
+        "url": "pdf/AR_contrast_supp.pdf"
       },
       {
         "label": "Code",
@@ -82,7 +82,7 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/AR_DAVID.pdf"
+        "url": "pdf/AR_DAVID.pdf"
       },
       {
         "label": "Code",
@@ -98,7 +98,7 @@ const PUBS = [
       },
       {
         "label": "Award",
-        "url": "https://dongyeon93.github.io/assets/video/ardavid.mp4"
+        "url": "video/ardavid.mp4"
       }
     ],
     "bib": "@article{chapiro2024ardavid,\n  author    = {Chapiro, Alexandre and Kim, Dongyeon and Asano, Yuta and Mantiuk, Rafal},\n  title     = {AR-DAVID: Augmented Reality Display Artifact Video Dataset},\n  journal   = {ACM Transactions on Graphics},\n  volume    = {43},\n  number    = {6},\n  articleno = {186},\n  numpages  = {11},\n  year      = {2024},\n  publisher = {Association for Computing Machinery},\n  doi       = {10.1145/3687969}\n}",
@@ -167,7 +167,7 @@ const PUBS = [
       },
       {
         "label": "Etech",
-        "url": "https://dongyeon93.github.io/assets/video/hp_demo.mp4"
+        "url": "video/hp_demo.mp4"
       }
     ],
     "bib": "@article{kim2024holographic,\n  author    = {Kim, Dongyeon and Nam, Seung-Woo and Choi, Suyeon and Seo, Jong-Mo and Wetzstein, Gordon and Jeong, Yoonchan},\n  title     = {Holographic Parallax Improves 3D Perceptual Realism},\n  journal   = {ACM Transactions on Graphics},\n  volume    = {43},\n  number    = {4},\n  articleno = {68},\n  numpages  = {13},\n  year      = {2024},\n  publisher = {Association for Computing Machinery},\n  doi       = {10.1145/3658168}\n}",
@@ -186,7 +186,7 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/Thesis_kim.pdf"
+        "url": "pdf/Thesis_dykim.pdf"
       }
     ],
     "bib": "@phdthesis{kim2023thesis,\n  author = {Kim, Dongyeon},\n  title  = {Perceptual studies on holographic near-eye displays},\n  school = {Seoul National University},\n  year   = {2023},\n  url    = {https://s-space.snu.ac.kr/handle/10371/196442}\n}"
@@ -208,7 +208,7 @@ const PUBS = [
       },
       {
         "label": "Supp",
-        "url": "https://dongyeon93.github.io/assets/pdf/sup_meta_holography.pdf"
+        "url": "pdf/sup_meta_holography.pdf"
       },
       {
         "label": "Code",
@@ -231,11 +231,11 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/AccommodativeHolography.pdf"
+        "url": "pdf/AccommodativeHolography.pdf"
       },
       {
         "label": "Supp",
-        "url": "https://dongyeon93.github.io/assets/pdf/sup_accommodative_holography.pdf"
+        "url": "pdf/sup_accommodative_holography.pdf"
       }
     ],
     "bib": "@article{kim2022accommodative,\n  author    = {Kim, Dongyeon and Nam, Seung-Woo and Lee, Byounghyo and Seo, Jong-Mo and Lee, Byoungho},\n  title     = {Accommodative holography: improving accommodation response for perceptually realistic holographic displays},\n  journal   = {ACM Transactions on Graphics},\n  volume    = {41},\n  number    = {4},\n  articleno = {111},\n  numpages  = {15},\n  year      = {2022},\n  publisher = {Association for Computing Machinery},\n  doi       = {10.1145/3528223.3530147}\n}",
@@ -250,7 +250,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/AcceleratingSpatiallyVarying.pdf"
+        "url": "pdf/AcceleratingSpatiallyVarying.pdf"
       }
     ],
     "bib": "@article{nam2022accelerating,\n  author    = {Nam, Seung-Woo and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Accelerating a spatially varying aberration correction of holographic displays with low-rank approximation},\n  journal   = {Optics Letters},\n  volume    = {47},\n  number    = {13},\n  pages     = {3175--3178},\n  year      = {2022},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OL.462955}\n}",
@@ -265,7 +265,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/ExpandingEnergyEnvelope.pdf"
+        "url": "pdf/ExpandingEnergyEnvelope.pdf"
       }
     ],
     "bib": "@article{lee2022expanding,\n  author    = {Lee, Dukho and Bang, Kiseung and Nam, Seung-Woo and Lee, Byounghyo and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Expanding energy envelope in holographic display via mutually coherent multi-directional illumination},\n  journal   = {Scientific Reports},\n  volume    = {12},\n  number    = {1},\n  pages     = {6649},\n  year      = {2022},\n  publisher = {Nature Publishing Group UK London},\n  doi       = {10.1038/s41598-022-10355-0}\n}",
@@ -280,7 +280,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/HighContrastSpeckle.pdf"
+        "url": "pdf/HighContrastSpeckle.pdf"
       }
     ],
     "bib": "@article{lee2022high,\n  author    = {Lee, Byounghyo and Kim, Dongyeon and Lee, Seungjae and Chen, Chun and Lee, Byoungho},\n  title     = {High-contrast, speckle-free, true 3D holography via binary CGH optimization},\n  journal   = {Scientific Reports},\n  volume    = {12},\n  number    = {1},\n  pages     = {2811},\n  year      = {2022},\n  publisher = {Nature Publishing Group UK London},\n  doi       = {10.1038/s41598-022-06405-2}\n}",
@@ -295,7 +295,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/OffAxisCITL.pdf"
+        "url": "pdf/OffAxisCITL.pdf"
       }
     ],
     "bib": "@article{chen2022off,\n  author    = {Chen, Chun and Kim, Dongyeon and Yoo, Dongheon and Lee, Byounghyo and Lee, Byoungho},\n  title     = {Off-axis camera-in-the-loop optimization with noise reduction strategy for high-quality hologram generation},\n  journal   = {Optics Letters},\n  volume    = {47},\n  number    = {4},\n  pages     = {790--793},\n  year      = {2022},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OL.447871}\n}",
@@ -310,7 +310,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/DistortionCorrectedTomographic.pdf"
+        "url": "pdf/DistortionCorrectedTomographic.pdf"
       }
     ],
     "bib": "@article{lee2021distortion,\n  author    = {Lee, Siwoo and Lee, Seungjae and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Distortion corrected tomographic near-eye displays using light field optimization},\n  journal   = {Optics Express},\n  volume    = {29},\n  number    = {17},\n  pages     = {27573--27586},\n  year      = {2021},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OE.435755}\n}",
@@ -329,7 +329,7 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/VisionCorrectingHolographic.pdf"
+        "url": "pdf/VisionCorrectingHolographic.pdf"
       }
     ],
     "bib": "@article{kim2021vision,\n  author    = {Kim, Dongyeon and Nam, Seung-Woo and Bang, Kiseung and Lee, Byounghyo and Lee, Seungjae and Jeong, Youngmo and Seo, Jong-Mo and Lee, Byoungho},\n  title     = {Vision-correcting holographic display: evaluation of aberration correcting hologram},\n  journal   = {Biomedical Optics Express},\n  volume    = {12},\n  number    = {8},\n  pages     = {5179--5195},\n  year      = {2021},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/BOE.433919}\n}",
@@ -358,7 +358,7 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/LightSourceOpt.pdf"
+        "url": "pdf/LightSourceOpt.pdf"
       }
     ],
     "bib": "@article{lee2020light,\n  author    = {Lee, Seungjae and Kim, Dongyeon and Nam, Seung-Woo and Lee, Byounghyo and Cho, Jaebum and Lee, Byoungho},\n  title     = {Light source optimization for partially coherent holographic displays with consideration of speckle contrast, resolution, and depth of field},\n  journal   = {Scientific Reports},\n  volume    = {10},\n  number    = {1},\n  pages     = {18832},\n  year      = {2020},\n  publisher = {Nature Publishing Group UK London},\n  doi       = {10.1038/s41598-020-75947-0}\n}",
@@ -373,7 +373,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/AberrationCorrectedFullColor.pdf"
+        "url": "pdf/AberrationCorrectedFullColor.pdf"
       }
     ],
     "bib": "@article{nam2020aberration,\n  author    = {Nam, Seung-Woo and Moon, Seokil and Lee, Byounghyo and Kim, Dongyeon and Lee, Seungjae and Lee, Chang-Kun and Lee, Byoungho},\n  title     = {Aberration-corrected full-color holographic augmented reality near-eye display using a Pancharatnam-Berry phase lens},\n  journal   = {Optics Express},\n  volume    = {28},\n  number    = {21},\n  pages     = {30836--30850},\n  year      = {2020},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OE.405131}\n}",
@@ -388,7 +388,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/SpeckleReducedHolographic.pdf"
+        "url": "pdf/SpeckleReducedHolographic.pdf"
       }
     ],
     "bib": "@article{lee2020speckle,\n  author    = {Lee, Seungjae and Kim, Dongyeon and Nam, Seung-Woo and Lee, Byoungho},\n  title     = {Speckle reduced holographic displays using tomographic synthesis},\n  journal   = {Optics Letters},\n  volume    = {45},\n  number    = {17},\n  pages     = {4686--4689},\n  year      = {2020},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OL.399623}\n}",
@@ -403,7 +403,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/TomographicProjector.pdf"
+        "url": "pdf/TomographicProjector.pdf"
       }
     ],
     "bib": "@article{jo2019tomographic,\n  author    = {Jo, Youngjin and Lee, Seungjae and Yoo, Dongheon and Choi, Suyeon and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Tomographic projector: large scale volumetric display with uniform viewing experiences},\n  journal   = {ACM Transactions on Graphics},\n  volume    = {38},\n  number    = {6},\n  articleno = {215},\n  numpages  = {13},\n  year      = {2019},\n  publisher = {Association for Computing Machinery},\n  doi       = {10.1145/3355089.3356577}\n}",
@@ -418,7 +418,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/OptimalBinary.pdf"
+        "url": "pdf/OptimalBinary.pdf"
       }
     ],
     "bib": "@article{choi2019optimal,\n  author    = {Choi, Suyeon and Lee, Seungjae and Jo, Youngjin and Yoo, Dongheon and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Optimal binary representation via non-convex optimization on tomographic displays},\n  journal   = {Optics Express},\n  volume    = {27},\n  number    = {17},\n  pages     = {24362--24381},\n  year      = {2019},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OE.27.024362}\n}",
@@ -433,7 +433,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/DualFocalWaveguide.pdf"
+        "url": "pdf/DualFocalWaveguide.pdf"
       }
     ],
     "bib": "@article{yoo2019dual,\n  author    = {Yoo, Chanhyung and Bang, Kiseung and Jang, Changwon and Kim, Dongyeon and Lee, Chang-Kun and Sung, Geeyoung and Lee, Hong-Seok and Lee, Byoungho},\n  title     = {Dual-focal waveguide see-through near-eye display with polarization-dependent lenses},\n  journal   = {Optics Letters},\n  volume    = {44},\n  number    = {8},\n  pages     = {1920--1923},\n  year      = {2019},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OL.44.001920}\n}",
@@ -448,7 +448,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/SingleGrating.pdf"
+        "url": "pdf/SingleGrating.pdf"
       }
     ],
     "bib": "@article{lee2019single,\n  author    = {Lee, Byounghyo and Jang, Changwon and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Single grating reflective digital holography with double field of view},\n  journal   = {IEEE Transactions on Industrial Informatics},\n  volume    = {15},\n  number    = {11},\n  pages     = {6155--6161},\n  year      = {2019},\n  publisher = {IEEE},\n  doi       = {10.1109/TII.2019.2905646}\n}",
@@ -467,7 +467,7 @@ const PUBS = [
       },
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/HybridLightField.pdf"
+        "url": "pdf/HybridLightfield.pdf"
       }
     ],
     "bib": "@article{kim2018hybrid,\n  author    = {Kim, Dongyeon and Lee, Seungjae and Moon, Seokil and Cho, Jaebum and Jo, Youngjin and Lee, Byoungho},\n  title     = {Hybrid multi-layer displays providing accommodation cues},\n  journal   = {Optics Express},\n  volume    = {26},\n  number    = {13},\n  pages     = {17170--17184},\n  year      = {2018},\n  publisher = {Optica Publishing Group},\n  doi       = {10.1364/OE.26.017170}\n}",
@@ -482,7 +482,7 @@ const PUBS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://dongyeon93.github.io/assets/pdf/FoveatedRetinalOpt.pdf"
+        "url": "pdf/FoveatedRetinalOpt.pdf"
       }
     ],
     "bib": "@article{lee2017foveated,\n  author    = {Lee, Seungjae and Cho, Jaebum and Lee, Byounghyo and Jo, Youngjin and Jang, Changwon and Kim, Dongyeon and Lee, Byoungho},\n  title     = {Foveated retinal optimization for see-through near-eye multi-layer displays},\n  journal   = {IEEE Access},\n  volume    = {6},\n  pages     = {2170--2180},\n  year      = {2017},\n  publisher = {IEEE},\n  doi       = {10.1109/ACCESS.2017.2782219}\n}",
