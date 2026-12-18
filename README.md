@@ -41,8 +41,8 @@ The first five items are shown; the rest appear under "More news" automatically.
 
 **Change text.** The headline and the section headings are plain text in `index.html`.
 
-**After changing a script or data file.** Raise the number after `?v=` on the `<script>` lines
-at the bottom of `index.html`, so visitors' browsers fetch the new files instead of cached ones.
+**After changing a script, data or style file.** Raise the number after `?v=` on the `<script>` lines
+at the bottom of `index.html` (and on the `css/site.css` line at the top), so visitors' browsers fetch the new files instead of cached ones.
 
 **Change colours or fonts.** Edit the `:root` block at the top of `css/site.css`
 (light theme) and the two dark-theme blocks below it.

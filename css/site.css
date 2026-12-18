@@ -72,8 +72,10 @@ footer .dgist img{height:46px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 24px}
 /* Member photos are shown as circles: use a square photo with the face in the middle. */
 .person .avatar{width:100%;max-width:200px;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line);display:grid;place-items:center;font:800 44px/1 var(--display);color:var(--accent)}
-.person a{display:block;text-decoration:none;border-radius:50%;max-width:200px}
-.person a:hover .avatar{border-color:var(--accent)}
+/* Small round icon after the name that opens the member's website. */
+.person .plink{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:6px;vertical-align:-4px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.person .plink:hover{background:var(--accent);color:var(--surface)}
+.person .plink svg{width:14px;height:14px}
 .person b{display:block;margin-top:12px;font:700 17px/1.3 var(--display)}
 .person .role{display:block;font-size:14px;font-weight:500}
 .person .affil{display:block;color:var(--muted);font-size:13.5px}

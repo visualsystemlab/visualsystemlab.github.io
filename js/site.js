@@ -30,13 +30,14 @@ function renderPubs(){
   document.querySelectorAll(".pub img").forEach(im => { const sw = () => { const c = document.createElement("canvas"); c.width = 240; c.height = 160; (im.closest(".zoom") || im).replaceWith(c); gabor(c, +im.dataset.i); }; im.addEventListener("error", sw); if (im.complete && !im.naturalWidth) sw(); });
   document.querySelectorAll("canvas[data-gabor]").forEach(c => gabor(c, +c.dataset.gabor));
 }
-/* Team cards. The photo links to the member's website; without a photo, the initials are shown. */
+/* Team cards. A small globe icon after the name opens the member's website; without a photo, the initials are shown. */
+const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>';
 function renderTeam(){
   document.getElementById("people").innerHTML = TEAM.map(m => {
     const pic = m.photo ? '<img class="avatar" src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">'
       : '<div class="avatar" aria-hidden="true">' + esc(m.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase()) + '</div>';
-    return '<article class="person">' + (m.url ? '<a href="' + esc(m.url) + '" aria-label="' + esc(m.name) + "'s website" + '">' + pic + '</a>' : pic) +
-      '<b>' + esc(m.name) + '</b>' + (m.roles || []).map(r => '<span class="role">' + esc(r) + '</span>').join("") +
+    const link = m.url ? '<a class="plink" href="' + esc(m.url) + '" title="Website" aria-label="' + esc(m.name) + "'s website" + '">' + GLOBE + '</a>' : '';
+    return '<article class="person">' + pic + '<b>' + esc(m.name) + link + '</b>' + (m.roles || []).map(r => '<span class="role">' + esc(r) + '</span>').join("") +
       (m.affil ? '<span class="affil">' + esc(m.affil) + '</span>' : '') + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') + '</article>';
   }).join("");
 }
