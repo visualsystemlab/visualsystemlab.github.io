@@ -105,8 +105,9 @@ document.addEventListener("click", e => {
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { c.textContent = "Copied"; }, () => { c.textContent = "Select the text and copy"; });
     setTimeout(() => { c.textContent = "Copy"; }, 2000); }
 });
-renderJoin();
+/* Each part is drawn on its own, so a data file that fails to load leaves only its own part empty. */
+[renderPubs, renderTeam, renderNews, renderResearch, renderJoin].forEach(f => { try { f(); } catch (e) { console.error(e); } });
 /* Email links are assembled here so the plain address is not in the page text for spam bots. */
 document.querySelectorAll("a.mail").forEach(a => { a.href = "mailto:" + a.dataset.u + "@" + a.dataset.d; });
-renderPubs(); renderTeam(); renderNews(); renderResearch(); route();
+route();
 window.addEventListener("hashchange", route);
