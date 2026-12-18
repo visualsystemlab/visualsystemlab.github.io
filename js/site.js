@@ -1,4 +1,4 @@
-/* Visual System Lab: page behaviour. The publication data lives in data/publications.js. */
+/* Visual System Lab: page behaviour. The publication data lives in data/publications.js, the members in data/team.js, the news in data/news.js, the research themes in data/research.js, the Join us text in data/join.js. */
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function card(p, i){
   /* Show the first three authors, then "et al." */
@@ -29,6 +29,39 @@ function renderPubs(){
   /* If a teaser image cannot load (for example in a preview that blocks outside images), show a Gabor patch instead. */
   document.querySelectorAll(".pub img").forEach(im => { const sw = () => { const c = document.createElement("canvas"); c.width = 240; c.height = 160; (im.closest(".zoom") || im).replaceWith(c); gabor(c, +im.dataset.i); }; im.addEventListener("error", sw); if (im.complete && !im.naturalWidth) sw(); });
   document.querySelectorAll("canvas[data-gabor]").forEach(c => gabor(c, +c.dataset.gabor));
+}
+/* Team cards. The photo links to the member's website; without a photo, the initials are shown. */
+function renderTeam(){
+  document.getElementById("people").innerHTML = TEAM.map(m => {
+    const pic = m.photo ? '<img class="avatar" src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">'
+      : '<div class="avatar" aria-hidden="true">' + esc(m.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase()) + '</div>';
+    return '<article class="person">' + (m.url ? '<a href="' + esc(m.url) + '" aria-label="' + esc(m.name) + "'s website" + '">' + pic + '</a>' : pic) +
+      '<b>' + esc(m.name) + '</b>' + (m.roles || []).map(r => '<span class="role">' + esc(r) + '</span>').join("") +
+      (m.affil ? '<span class="affil">' + esc(m.affil) + '</span>' : '') + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') + '</article>';
+  }).join("");
+}
+/* News list. Items after the first five start hidden. */
+function renderNews(){
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], SHOWN = 5;
+  document.getElementById("newslist").innerHTML = NEWS.map((n, i) => {
+    const [y, m] = n.date.split("-");
+    return '<li' + (i >= SHOWN ? ' class="older" hidden' : '') + '><time datetime="' + esc(n.date) + '">' + MON[+m - 1] + ' ' + esc(y) + '</time><span>' + n.text + '</span></li>';
+  }).join("");
+  document.querySelector(".morenews").hidden = NEWS.length <= SHOWN;
+}
+/* Research themes on the home page. */
+function renderResearch(){
+  document.getElementById("themes").innerHTML = RESEARCH.map(r =>
+    '<div class="theme"><span class="eyebrow">' + esc(r.tags) + '</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p></div>').join("");
+}
+/* Join us text and the contact card on the Team page. */
+function renderJoin(){
+  const J = JOIN, set = (id, html) => { document.getElementById(id).innerHTML = html; };
+  set("join-intro", esc(J.intro));
+  set("join-who", J.who.map(w => '<li>' + esc(w) + '</li>').join(""));
+  set("join-apply", esc(J.apply).replace("{email}", '<a class="mail" href="#join" data-u="' + esc(J.emailUser) + '" data-d="' + esc(J.emailDomain) + '">' + esc(J.contactName) + '</a>'));
+  const row = (k, v) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>';
+  set("contact", row("Email", esc(J.emailUser + " [at] " + J.emailDomain)) + row("Office", esc(J.office)) + row("Address", J.address.map(esc).join("<br>")));
 }
 /* Gabor patch: a sine grating under a Gaussian window, the standard stimulus in vision experiments. */
 function gabor(c, i){
@@ -72,7 +105,8 @@ document.addEventListener("click", e => {
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { c.textContent = "Copied"; }, () => { c.textContent = "Select the text and copy"; });
     setTimeout(() => { c.textContent = "Copy"; }, 2000); }
 });
+renderJoin();
 /* Email links are assembled here so the plain address is not in the page text for spam bots. */
 document.querySelectorAll("a.mail").forEach(a => { a.href = "mailto:" + a.dataset.u + "@" + a.dataset.d; });
-renderPubs(); route();
+renderPubs(); renderTeam(); renderNews(); renderResearch(); route();
 window.addEventListener("hashchange", route);

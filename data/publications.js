@@ -490,8 +490,5 @@ const PUBS = [
   }
 ];
 
-/* Names shown in bold in author lists. Add lab members here. */
-const LAB_MEMBERS = ["Dongyeon Kim"]; // names shown in bold in author lists
-
 /* The six papers on the home page, in this order. Each entry is the start of a paper title. */
 const HOME = ["Adapting Quality Metrics", "Supra-threshold Contrast", "AR-DAVID", "Holographic Parallax", "Depolarized Holography", "Accommodative holography"];

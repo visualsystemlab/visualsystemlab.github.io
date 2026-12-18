@@ -10,6 +10,10 @@ index.html              The page: header, Home, Team, Publications, footer
 css/site.css            All styles (colours and fonts are set at the top)
 js/site.js              Page behaviour: views, publication cards, BibTeX, image overlay, news
 data/publications.js    The publication list and the six papers shown on the home page
+data/team.js            The lab members shown on the Team page
+data/news.js            The news items shown on the home page
+data/research.js        The research themes shown on the home page
+data/join.js            The Join us text and contact details on the Team page
 img/                    Publication thumbnails (3:2), member photos, DGIST logo
 img/full/               Full-size images and animations opened when a thumbnail is clicked
 pdf/                    PDFs hosted with the site
@@ -24,14 +28,18 @@ file name, in `img/full/`. Entries are listed newest first.
 **Choose the papers on the home page.** Edit the `HOME` list at the bottom of
 `data/publications.js`. Each entry is the start of a paper title.
 
-**Add a member.** In `index.html`, find `<div class="people">` and copy the
-`<article class="person">` block. Put a square photo in `img/`; it is shown as a circle.
-Add the member's name to `LAB_MEMBERS` in `data/publications.js` to show it in bold in author lists.
+**Add a member.** Open `data/team.js`, copy one block in `TEAM`, and edit it.
+Put a square photo in `img/`; it is shown as a circle. Without a photo, the initials are shown.
+Every name in `TEAM` is shown in bold in publication author lists.
 
-**Add news.** In `index.html`, find `<ul class="news">` and add a `<li>` at the top.
-The first five items are shown; move `class="older" hidden` so it starts at the sixth item.
+**Add news.** Open `data/news.js`, copy one block to the top of `NEWS`, and edit it.
+The first five items are shown; the rest appear under "More news" automatically.
 
-**Change text.** Headline, research blocks, Join us and contact details are plain text in `index.html`.
+**Edit research themes.** Open `data/research.js` and edit, add or remove a block in `RESEARCH`.
+
+**Edit Join us or contact details.** Open `data/join.js` and edit the text.
+
+**Change text.** The headline and the section headings are plain text in `index.html`.
 
 **Change colours or fonts.** Edit the `:root` block at the top of `css/site.css`
 (light theme) and the two dark-theme blocks below it.
