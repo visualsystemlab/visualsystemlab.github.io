@@ -15,7 +15,7 @@ const RESEARCH = [
     "text": "Models of human vision, built from optical metrology and psychophysical experiments, that define what a display or camera needs to deliver."
   },
   {
-    "tags": "Graphics and AI",
+    "tags": "Graphics · AI",
     "title": "Rendering / Imaging / Evaluation",
     "text": "Bio-physically-aware rendering and imaging pipelines, with datasets and metrics that evaluate them the way a human viewer would."
   }
