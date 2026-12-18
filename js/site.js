@@ -1,0 +1,78 @@
+/* Visual System Lab: page behaviour. The publication data lives in data/publications.js. */
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(p, i){
+  /* Show the first three authors, then "et al." */
+  const names = p.authors.split(", ");
+  let a = esc(names.length > 3 ? names.slice(0,3).join(", ") + ", et\u00a0al." : p.authors);
+  LAB_MEMBERS.forEach(n => { a = a.split(n).join("<b>" + n + "</b>"); });
+  /* Button order: Project Page, DOI, then the rest. The HTML link is dropped when a DOI exists, since both lead to the same page. */
+  const pill = l => '<a class="pill" href="' + esc(l.url) + '">' + esc(l.label) + '</a>';
+  const all = (p.links || []).filter(l => !(p.doi && l.label === "HTML"));
+  const doi = p.doi ? [{label:"DOI", url:"https://doi.org/" + p.doi}] : [];
+  let list = [...all.filter(l => l.label === "Project Page"), ...doi, ...all.filter(l => l.label !== "Project Page")];
+  if (!list.length) list = [{label:"Find on Scholar", url:"https://scholar.google.com/scholar?q=" + encodeURIComponent('"' + p.title + '"')}];
+  const links = list.map(pill).join("")
+    + (p.bib ? '<button class="pill bibbtn" type="button" aria-expanded="false">BibTeX</button>' : "");
+  const bib = p.bib ? '<div class="bib" hidden><pre>' + esc(p.bib) + '</pre><button class="pill copy" type="button">Copy</button></div>' : "";
+  const thumb = p.img ? '<button class="zoom" type="button" data-full="' + esc(p.img.replace("img/", "img/full/")) + '" aria-label="Show full image for ' + esc(p.title) + '"><img src="' + esc(p.img) + '" alt="" loading="lazy" data-i="' + i + '"></button>' : '<canvas width="240" height="160" data-gabor="' + i + '" aria-hidden="true"></canvas>';
+  return '<article class="pub">' + thumb + '<div><h3>' + esc(p.title) + '</h3><div class="venue">' + esc(p.venue) +
+    (p.award ? '<span class="award">' + esc(p.award) + '</span>' : '') + '</div><div class="authors">' + a + '</div><div class="pills">' + links + '</div></div>' + bib + '</article>';
+}
+function renderPubs(){
+  document.getElementById("recent").innerHTML = HOME.map(t => PUBS.findIndex(p => p.title.startsWith(t))).filter(i => i >= 0).map(i => card(PUBS[i], i)).join("");
+  /* Years up to OLDER_FROM are shown together under one heading. */
+  const OLDER_FROM = 2023;
+  const groups = [...new Set(PUBS.map(p => p.year > OLDER_FROM ? p.year : OLDER_FROM))].sort((a,b) => b-a);
+  document.getElementById("publist").innerHTML = groups.map(y =>
+    '<h2 class="year">' + (y === OLDER_FROM ? OLDER_FROM + " and earlier" : y) + '</h2><div class="pubs">' +
+    PUBS.map((p,i) => (p.year > OLDER_FROM ? p.year === y : y === OLDER_FROM) ? card(p,i) : "").join("") + '</div>').join("");
+  /* If a teaser image cannot load (for example in a preview that blocks outside images), show a Gabor patch instead. */
+  document.querySelectorAll(".pub img").forEach(im => { const sw = () => { const c = document.createElement("canvas"); c.width = 240; c.height = 160; (im.closest(".zoom") || im).replaceWith(c); gabor(c, +im.dataset.i); }; im.addEventListener("error", sw); if (im.complete && !im.naturalWidth) sw(); });
+  document.querySelectorAll("canvas[data-gabor]").forEach(c => gabor(c, +c.dataset.gabor));
+}
+/* Gabor patch: a sine grating under a Gaussian window, the standard stimulus in vision experiments. */
+function gabor(c, i){
+  const n = c.width, h = c.height, ctx = c.getContext("2d"), im = ctx.createImageData(n, h);
+  const th = (i * 37 % 180) * Math.PI / 180, f = (4 + (i * 3) % 9) / n, s = h * 0.24;
+  const cs = Math.cos(th), sn = Math.sin(th);
+  for (let y = 0; y < h; y++) for (let x = 0; x < n; x++){
+    const dx = x - n/2, dy = y - h/2;
+    const v = 128 + 118 * Math.sin(2*Math.PI*f*(dx*cs + dy*sn)) * Math.exp(-(dx*dx + dy*dy)/(2*s*s));
+    const k = (y*n + x) * 4; im.data[k] = im.data[k+1] = im.data[k+2] = v; im.data[k+3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+/* Views: #home, #team, #publications. #join opens Team at the Join us block. */
+function route(){
+  const ids = ["home","team","publications"], h = location.hash.slice(1);
+  const id = h === "join" ? "team" : ids.includes(h) ? h : "home";
+  ids.forEach(v => document.getElementById(v).classList.toggle("on", v === id));
+  document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if (h === "join") document.getElementById("join").scrollIntoView(); else window.scrollTo(0, 0);
+}
+/* Clicking a teaser opens the full image or animation in an overlay; click anywhere or press Esc to close. */
+const box = document.getElementById("lightbox");
+document.addEventListener("click", e => {
+  const z = e.target.closest(".zoom");
+  if (z) { box.querySelector("img").src = z.dataset.full; box.querySelector("img").alt = z.getAttribute("aria-label").replace("Show full image for ", ""); box.showModal ? box.showModal() : box.setAttribute("open", ""); }
+  else if (box.open && e.target.closest("#lightbox")) { box.close ? box.close() : box.removeAttribute("open"); }
+});
+box.addEventListener("close", () => { box.querySelector("img").removeAttribute("src"); });
+/* News: the first five items show; the button reveals or hides the older ones. */
+document.querySelector(".morenews").addEventListener("click", e => {
+  const older = document.querySelectorAll(".news .older"), open = older[0].hidden;
+  older.forEach(li => { li.hidden = !open; });
+  e.currentTarget.textContent = open ? "Show less" : "More news"; e.currentTarget.setAttribute("aria-expanded", String(open));
+});
+/* BibTeX: the button opens the entry under its card; Copy puts it on the clipboard. */
+document.addEventListener("click", e => {
+  const b = e.target.closest(".bibbtn"), c = e.target.closest(".copy");
+  if (b) { const box = b.closest(".pub").querySelector(".bib"); box.hidden = !box.hidden; b.setAttribute("aria-expanded", String(!box.hidden)); }
+  if (c) { const text = c.parentElement.querySelector("pre").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { c.textContent = "Copied"; }, () => { c.textContent = "Select the text and copy"; });
+    setTimeout(() => { c.textContent = "Copy"; }, 2000); }
+});
+/* Email links are assembled here so the plain address is not in the page text for spam bots. */
+document.querySelectorAll("a.mail").forEach(a => { a.href = "mailto:" + a.dataset.u + "@" + a.dataset.d; });
+renderPubs(); route();
+window.addEventListener("hashchange", route);
